@@ -1,0 +1,6 @@
+{
+  "name": "SOUBHIK OS",
+  "description": "A retro-futuristic personal portfolio operating system featuring an interactive terminal, 3D neural visualizations, research archive, and private PostgreSQL-backed control center.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

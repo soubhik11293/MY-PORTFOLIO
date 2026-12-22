@@ -1,0 +1,349 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root,
+[data-theme="emerald"] {
+  --os-bg: #040706;
+  --os-surface: #070b09;
+  --os-surface-elevated: #0c120f;
+  --os-border: #192620;
+  --os-border-strong: #263d33;
+  --os-text: #eef5f1;
+  --os-text-muted: #8ea398;
+  --os-text-dim: #54695f;
+  --os-accent: #38c976;
+  --os-accent-bright: #52e28f;
+  --os-accent-soft: #103221;
+  --os-accent-glow: rgba(56, 201, 118, 0.14);
+  --os-grid: rgba(56, 201, 118, 0.032);
+  --os-segment-off: #171f1b;
+  --os-danger: #f87171;
+  --os-accent-rgb: 56, 201, 118;
+}
+
+[data-theme="amber"] {
+  --os-bg: #060504;
+  --os-surface: #0c0907;
+  --os-surface-elevated: #14100b;
+  --os-border: #2a2117;
+  --os-border-strong: #463520;
+  --os-text: #f3eadc;
+  --os-text-muted: #a6957c;
+  --os-text-dim: #695b46;
+  --os-accent: #f59e0b;
+  --os-accent-bright: #fbbf24;
+  --os-accent-soft: #3a2407;
+  --os-accent-glow: rgba(245, 158, 11, 0.14);
+  --os-grid: rgba(245, 158, 11, 0.032);
+  --os-segment-off: #211b13;
+  --os-danger: #f87171;
+  --os-accent-rgb: 245, 158, 11;
+}
+
+[data-theme="monochrome"] {
+  --os-bg: #050506;
+  --os-surface: #0a0a0c;
+  --os-surface-elevated: #131316;
+  --os-border: #232327;
+  --os-border-strong: #3d3d44;
+  --os-text: #f4f4f5;
+  --os-text-muted: #9e9ea8;
+  --os-text-dim: #5c5c66;
+  --os-accent: #e4e4e7;
+  --os-accent-bright: #ffffff;
+  --os-accent-soft: #242429;
+  --os-accent-glow: rgba(228, 228, 231, 0.11);
+  --os-grid: rgba(228, 228, 231, 0.028);
+  --os-segment-off: #1a1a1e;
+  --os-danger: #f87171;
+  --os-accent-rgb: 228, 228, 231;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--os-bg);
+  }
+
+  body {
+    background-color: var(--os-bg);
+    color: var(--os-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--os-accent);
+    color: var(--os-bg);
+  }
+}
+
+.os-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--os-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--os-grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.os-panel {
+  background-color: var(--os-surface);
+  border: 1px solid var(--os-border);
+}
+
+.os-panel-elevated {
+  background-color: var(--os-surface-elevated);
+  border: 1px solid var(--os-border-strong);
+}
+
+.os-subtle-glow {
+  box-shadow: 0 0 28px var(--os-accent-glow);
+}
+
+/* Monochrome editorial treatment on portrait to match architectural reference */
+.os-portrait-filter {
+  filter: grayscale(100%) contrast(1.12) brightness(0.96);
+  transition: filter 0.35s ease;
+}
+.os-portrait-wrap:hover .os-portrait-filter {
+  filter: grayscale(35%) contrast(1.08) brightness(1);
+}
+
+/* Subtle crosshair tick markers at architectural section boundaries */
+.os-cross-tl,
+.os-cross-tr {
+  position: relative;
+}
+@media (min-width: 640px) {
+  .os-cross-tl::before {
+    content: "+";
+    position: absolute;
+    top: -8px;
+    left: -5px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    color: var(--os-border-strong);
+    pointer-events: none;
+    z-index: 5;
+  }
+  .os-cross-tr::after {
+    content: "+";
+    position: absolute;
+    top: -8px;
+    right: -5px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    color: var(--os-border-strong);
+    pointer-events: none;
+    z-index: 5;
+  }
+}
+
+.os-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  background-color: var(--os-accent);
+  vertical-align: -0.15em;
+  animation: os-blink 1s step-end infinite;
+}
+
+.os-scanline {
+  position: absolute;
+  inset-inline: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(var(--os-accent-rgb), 0.72),
+    transparent
+  );
+  box-shadow: 0 0 18px rgba(var(--os-accent-rgb), 0.5);
+  animation: os-scan 5.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes os-scan {
+  0% { top: 0%; opacity: 0; }
+  8% { opacity: 0.85; }
+  50% { top: 96%; opacity: 0.55; }
+  92% { opacity: 0.85; }
+  100% { top: 0%; opacity: 0; }
+}
+
+@keyframes os-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes os-seg-ignite {
+  0% {
+    opacity: 0.18;
+    transform: scaleY(0.32);
+    background-color: var(--os-accent-bright);
+    box-shadow: 0 0 10px rgba(var(--os-accent-rgb), 0.72);
+  }
+  55% {
+    opacity: 1;
+    transform: scaleY(1.08);
+    background-color: var(--os-accent-bright);
+    box-shadow: 0 0 8px rgba(var(--os-accent-rgb), 0.52);
+  }
+  100% {
+    opacity: var(--seg-target-opacity, 0.92);
+    transform: scaleY(1);
+    box-shadow: none;
+  }
+}
+
+@keyframes os-seg-shimmer {
+  0%, 100% {
+    opacity: var(--seg-target-opacity, 0.88);
+  }
+  16% {
+    opacity: 1;
+  }
+  32% {
+    opacity: var(--seg-target-opacity, 0.88);
+  }
+}
+
+@keyframes os-heatmap-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .os-cursor,
+  .os-scanline,
+  .os-seg-live,
+  .os-seg-lit,
+  .os-heatmap-cell-anim {
+    animation: none !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.os-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.os-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.os-scroll::-webkit-scrollbar-thumb {
+  background: var(--os-border-strong);
+}
+.os-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--os-accent);
+}
+
+/* Subtle horizontal raster sheen echoing the uploaded monochrome hero portrait */
+.os-portrait-raster {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 3px,
+    rgba(0, 0, 0, 0.24) 3px,
+    rgba(0, 0, 0, 0.24) 4px
+  );
+  pointer-events: none;
+}
+
+/* Architectural matrix card hover highlight matching reference emerald glow */
+.os-matrix-card {
+  background-color: rgba(7, 11, 9, 0.92);
+  border: 1px solid var(--os-border);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.os-matrix-card:hover,
+.os-matrix-card[data-active="true"] {
+  border-color: rgba(var(--os-accent-rgb), 0.72);
+  background-color: rgba(var(--os-accent-rgb), 0.08);
+  box-shadow: inset 0 0 26px rgba(var(--os-accent-rgb), 0.08);
+}
+
+/* Subtle repeating crosshair dot grid matching the uploaded reference backdrop */
+.os-crosshair-grid {
+  background-image:
+    radial-gradient(circle, rgba(var(--os-accent-rgb), 0.14) 0.75px, transparent 0.75px),
+    linear-gradient(to right, var(--os-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--os-grid) 1px, transparent 1px);
+  background-size: 96px 96px, 48px 48px, 48px 48px;
+}
+
+/* Corner L-bracket ticks echoing reference framing */
+.os-frame-corners {
+  position: relative;
+}
+.os-frame-corners::before,
+.os-frame-corners::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 4;
+}
+.os-frame-corners::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid rgba(var(--os-accent-rgb), 0.52);
+  border-left: 1px solid rgba(var(--os-accent-rgb), 0.52);
+}
+.os-frame-corners::after {
+  top: -1px;
+  right: -1px;
+  border-top: 1px solid rgba(var(--os-accent-rgb), 0.52);
+  border-right: 1px solid rgba(var(--os-accent-rgb), 0.52);
+}
+
+.os-frame-corners-bottom {
+  position: relative;
+}
+.os-frame-corners-bottom::before,
+.os-frame-corners-bottom::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 4;
+}
+.os-frame-corners-bottom::before {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 1px solid rgba(var(--os-accent-rgb), 0.42);
+  border-left: 1px solid rgba(var(--os-accent-rgb), 0.42);
+}
+.os-frame-corners-bottom::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid rgba(var(--os-accent-rgb), 0.42);
+  border-right: 1px solid rgba(var(--os-accent-rgb), 0.42);
+}
+
